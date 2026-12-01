@@ -9,16 +9,27 @@ from pathlib import Path
 import pandas as pd
 
 from road_safety.cleaning import clean_news
-from road_safety.config import DATA_DIR, GAZETTEER_PATH, QUARANTINE_DIR, SILVER_DIR
+from road_safety.config import BRONZE_DIR, GAZETTEER_PATH, QUARANTINE_DIR, SILVER_DIR
 from road_safety.extraction import EventExtractor
 from road_safety.logging_config import setup_logging
 
 logger = logging.getLogger(__name__)
 
 
+def load_raw(path: Path) -> pd.DataFrame:
+    """Read one JSON file, or every JSON file under a directory."""
+    files = sorted(path.rglob("*.json")) if path.is_dir() else [path]
+    if not files:
+        raise FileNotFoundError(f"No JSON files found in {path}")
+    logger.info("Reading %d file(s) from %s", len(files), path)
+    return pd.concat(
+        [pd.read_json(f, convert_dates=False) for f in files], ignore_index=True
+    )
+
+
 def run(input_path: Path) -> None:
-    raw = pd.read_json(input_path, convert_dates=False)
-    logger.info("Loaded %d raw rows from %s", len(raw), input_path)
+    raw = load_raw(input_path)
+    logger.info("Loaded %d raw rows", len(raw))
 
     clean, rejected = clean_news(raw)
     logger.info("Clean rows: %d | Rejected rows: %d", len(clean), len(rejected))
@@ -40,7 +51,7 @@ def run(input_path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the news cleaning + extraction pipeline.")
     parser.add_argument(
-        "--input", type=Path, default=DATA_DIR / "bronze" / "raw_news.json", help="Raw JSON file"
+        "--input", type=Path, default=BRONZE_DIR, help="Raw JSON file or a directory of them"
     )
     args = parser.parse_args()
     setup_logging()

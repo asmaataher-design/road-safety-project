@@ -1,0 +1,5 @@
+sources:
+  - name: gnews_ring_road
+    url: "https://news.google.com/rss/search?q=حادث+الطريق+الدائري&hl=ar&gl=EG&ceid=EG:ar"
+  - name: gnews_road_accidents
+    url: "https://news.google.com/rss/search?q=تصادم+انقلاب+الجيزة&hl=ar&gl=EG&ceid=EG:ar"
