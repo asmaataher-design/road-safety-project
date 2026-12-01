@@ -73,7 +73,7 @@ class EventExtractor:
         def first(items: tuple[str, ...]) -> str | None:
             return items[0] if items else None
 
-        out = df[["url", "published_at"]].reset_index(drop=True)
+        out = df[["url", "title", "published_at"]].reset_index(drop=True)
         out["accident_type"] = [first(r.accident_types) for r in results]
         out["road"] = [first(r.roads) for r in results]
         out["area"] = [first(r.areas) for r in results]

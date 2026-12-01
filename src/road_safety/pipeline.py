@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 from pathlib import Path
 
@@ -22,9 +23,11 @@ def load_raw(path: Path) -> pd.DataFrame:
     if not files:
         raise FileNotFoundError(f"No JSON files found in {path}")
     logger.info("Reading %d file(s) from %s", len(files), path)
-    return pd.concat(
-        [pd.read_json(f, convert_dates=False) for f in files], ignore_index=True
-    )
+
+    rows = [row for f in files for row in json.loads(f.read_text(encoding="utf-8"))]
+    if not rows:
+        raise ValueError(f"JSON files in {path} contain no records")
+    return pd.DataFrame(rows)
 
 
 def run(input_path: Path) -> None:
