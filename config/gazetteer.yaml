@@ -1,0 +1,24 @@
+accident_types:
+  collision: [تصادم, تصادمت, اصطدم, اصطدمت]
+  rollover: [انقلاب, انقلب, انقلبت]
+  fire: [حريق, حرائق, اشتعال, التهمت]
+  explosion: [انفجار, انفجرت]
+  run_over: [دهس, دهست]
+
+roads:
+  Ring Road: [دائري]
+  Regional Ring Road: [اقليمي]
+  Corniche: [كورنيش]
+
+areas:
+  Warraq: [وراق]
+  Moneeb: [منيب]
+  Giza: [جيزه]
+  Shubra: [شبرا]
+  Imbaba: [امبابه]
+
+times_of_day:
+  morning: [صباح]
+  afternoon: [ظهرا, عصرا, "بعد الظهر"]
+  evening: [مساء]
+  night: [ليل, فجر]
