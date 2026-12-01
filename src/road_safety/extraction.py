@@ -10,6 +10,7 @@ import pandas as pd
 import yaml
 
 from road_safety.text import normalize_arabic
+
 FIELDS = ("accident_types", "roads", "areas", "times_of_day")
 
 _ARABIC_LETTERS = "\u0621-\u064A"

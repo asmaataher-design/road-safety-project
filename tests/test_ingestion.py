@@ -1,5 +1,6 @@
-import pytest
 from xml.etree.ElementTree import ParseError
+
+import pytest
 
 from road_safety.ingestion import parse_rss
 
@@ -12,7 +13,7 @@ SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
   <description>&lt;p&gt;نص&lt;/p&gt;</description>
 </item>
 <item><title>بدون تاريخ</title><link>https://example.com/2</link></item>
-</channel></rss>""".encode("utf-8")
+</channel></rss>""".encode()
 
 
 def test_parse_rss_extracts_fields():

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from xml.etree.ElementTree import Element, ParseError
@@ -80,7 +80,7 @@ def ingest(sources_path: Path = SOURCES_PATH, bronze_dir: Path = BRONZE_DIR) -> 
     """Fetch every configured feed and write one timestamped bronze file."""
     sources = load_sources(sources_path)
     session = build_session()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
     records: list[dict] = []
     failures = 0
